@@ -4,15 +4,2264 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 </head>
 <body>
-    <div class="nav">
+    <!--Start Navigation Bar-->
+    <nav>
+        <div class="logo">
+            <a href="#">First_Fashion</a>
+        </div>
+
+        <div class="links">
+            <ul>
+                <a href="#Woman-Top-Product" style="background-color: rgb(66, 66, 66); font-family: 'Times New Roman', Times, serif;">WOMAN</a>
+                <a href="#Mens-Top-Product" class="me" style="font-family: 'Times New Roman', Times, serif;">MEN</a>
+            </ul>
+        </div>
+
+        <div class="sea">
+            <form class="form">
+                <button>
+                    <svg width="17" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="search">
+                        <path d="M7.667 12.667A5.333 5.333 0 107.667 2a5.333 5.333 0 000 10.667zM14.334 14l-2.9-2.9" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+                <input class="input" placeholder="Search" required="" type="text">
+                <button class="reset" type="reset">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+    </nav>
+    <!--End Navigation Bar-->
+
+    <!--Start Products-->
+    <section>
+        <div class="product">
+            <ul>
+                <li><a href="#Coming" class="Sa">Soon</a></li>
+                <li><a href="#Zara">Zara</a></li>
+                <li><a href="#Rolex">Rolex</a></li>
+                <li><a href="#Nike">Nike</a></li>
+                <li><a href="#Gucci">Gucci</a></li>
+                <li><a href="#LV">Louis Vuitton</a></li>
+                <li><a href="#Aboutus">About</a></li>
+                <li><a href="#Contact">Contact</a></li>
+                <li><a href="#Brand">Brands</a></li>
+                <li>
+                    <!-- From Uiverse.io by satyamchaudharydev --> 
+                   <button id="openSignup" class="signup-btn">
+                      Sign up
+                         <div class="arrow-wrapper">
+                        <div class="arrow"></div>
+
+                      </div>
+                      </button>
+                </li>
+            </ul>
+        </div>
+
+        <div id="overlay"></div>
+            <div id="signupBox">
+            <div class="header">
+                <h3 style="font-family: 'Times New Roman', Times, serif;">Create Account</h3>
+                <span id="closeSignup">✕</span>
+            </div>
+
+            <form id="signupForm">
+                <div class="field">
+                  <input type="text" id="name" required>
+                  <label>Full Name</label>
+                </div>
+
+                <div class="field">
+                  <input type="email" id="email" required>
+                  <label>Email Address</label>
+                </div>
+
+                <div class="field">
+                  <input type="password" id="password" required>
+                  <label>Password</label>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                  Create Account
+                </button>
+           </form>
+        </div>
+<!-- JQuery pop Start-->
+<script>
+$(document).ready(function(){
+
+  // Open form
+  $("#openSignup").click(function(){
+    $("#overlay, #signupBox").fadeIn();
+  });
+
+  // Close form
+  $("#closeSignup, #overlay").click(function(){
+    $("#overlay, #signupBox").fadeOut();
+  });
+
+  // Draggable
+  $("#signupBox").draggable({
+    handle: ".header"
+  });
+
+  // Validation + Submit
+  $("#signupForm").submit(function(e){
+    e.preventDefault();
+
+    let name = $("#name").val().trim();
+    let email = $("#email").val().trim();
+    let password = $("#password").val().trim();
+
+    if(name === "" || email === "" || password === ""){
+      alert("Please fill all fields");
+      return;
+    }
+
+    if(password.length < 6){
+      alert("Password must be at least 6 characters");
+      return;
+    }
+
+    alert("🎉 Your Account Has Been Created");
+
+    $(this)[0].reset();
+    $("#overlay, #signupBox").fadeOut();
+  });
+
+});
+</script>
+<!-- JQuery Pop End -->
+    </section>
+    <!--End Products-->
+
+    <!--Start Sale-->
+    <section>
+        <div class="Sal">
+            <a href="#Aboutus">About</a>
+            <h4 style="font-family: 'Times New Roman', Times, serif;">Upto <span style="color: crimson;">20%</span> Sale</h4>
+            <a href="#Contact">Contact</a>
+        </div>
+    </section>
+    <!--End Sale-->
+
+    <!--Start Header Section-->
+    <header>
+        <div class="head">
+            <img src="Png/herosection (1).png" alt="">
+        </div>
+    </header>
+
+    <!--End Header Section-->
+
+    <!--Start Brand name-->
+    <section>
+        <div class="name">
+            <ul>
+                <a href="#Brand">Brands</a>
+                <a href="#Aboutus">About</a>
+                <a href="#Contact">Contact</a>
+                <a href="#Location">location</a>
+                <a href="#Mens-Top-Product">Mens Top Products</a>
+                <a href="#Womans-Top-Product">Womans Top Products</a>
+            </ul>
+        </div>
+    </section>
+    <!--End Brand Name-->
+
+<!--Start Sale Selling-->
+    <h2 class="CS" id="Coming" style="font-family: 'Times New Roman', Times, serif;">Coming Soon</h2>
+    <div class="product-container" data-name="Coming Soon">
+  
+  <div class="product-card">
+    <div class="img-box">
+      <img src="Images/Louis V/LVspeedy20.jpg" alt="Product">
+    </div>
+    <div class="content">
+      <h3 style="font-family: 'Times New Roman', Times, serif;">LV Speedy 20</h3>
+      <p>LV Speedy 20 blends iconic monogram style with a compact, versatile design perfect for everyday luxury.</p>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="img-box">
+      <img src="Images/Zara/ZaraWideLegTrousrs.jpg" alt="Product">
+    </div>
+    <div class="content">
+      <h3 style="font-family: 'Times New Roman', Times, serif;">Zara Wide Leg Trouser</h3>
+      <p>Zara wide-leg trousers deliver effortless elegance with a relaxed fit and modern, on-trend style.</p>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="img-box">
+      <img src="Images/Gucciiiii/GucciWallet.jpg" alt="Product">
+    </div>
+    <div class="content">
+      <h3 style="font-family: 'Times New Roman', Times, serif;">Gucci Wallet</h3>
+      <p>Luxury Italian craftsmanship with iconic GG style, blending elegance, quality, and everyday functionality.</p>
+    </div>
+  </div>
+
+</div>
+<!--End Sale Selling-->
+
+<!--Start About Section-->
+<!--About HERO -->
+<section class="hero" id="Aboutus" data-aos="fade-up">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 style="font-family: 'Times New Roman', Times, serif;">About <br>First_Fashion</h1>
+    <p>A Curated World of Global Fashion Brands</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" data-aos="fade-up">
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 style="font-family: 'Times New Roman', Times, serif;">Designed for Modern Living</h2>
+      <p>
+        First_Fashion is a premium multi-brand fashion destination bringing together
+        globally recognized names under one seamless platform.
+        We specialize in casual fashion that reflects comfort, quality, and modern elegance.
+      </p>
+      <p>
+        Every brand featured on our platform is carefully selected to ensure authenticity,
+        craftsmanship, and a refined lifestyle experience for everyone.
+      </p>
+    </div>
+
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f" alt="Fashion">
+    </div>
+  </div>
+</section>
+
+<!--About BRANDS -->
+<section class="brands-section" data-aos="fade-up">
+  <h2 style="font-family: 'Times New Roman', Times, serif;">Brands We Curate</h2>
+
+  <div class="brand-cards">
+    <div class="brand-card"><a href="#Nike">Nike</a></div>
+    <div class="brand-card"><a href="#Gucci">Gucci</a></div>
+    <div class="brand-card"><a href="#LV">Louis Vuitton</a></div>
+    <div class="brand-card"><a href="#Zara">Zara</a></div>
+    <div class="brand-card"><a href="#Rolex">Rolex</a></div>
+  </div>
+</section>
+
+<!--About VALUES -->
+<section class="values" data-aos="fade-up">
+  <div class="value-card">
+    <h3 style="font-family: 'Times New Roman', Times, serif;">Authenticity</h3>
+    <p>We feature only trusted, globally recognized brands.</p>
+  </div>
+
+  <div class="value-card">
+    <h3>Modern Experience</h3>
+    <p>A clean, intuitive platform built for today’s generation.</p>
+  </div>
+
+  <div class="value-card">
+    <h3>Inclusive Fashion</h3>
+    <p>Style designed for everyone, every lifestyle.</p>
+  </div>
+</section>
+
+<!--About FOOTER TEXT -->
+<section class="closing" data-aos="fade-up">
+  <h2 style="font-family: 'Times New Roman', Times, serif;">One Destination. Endless Style.</h2>
+  <p>
+    First_Fashion is where modern fashion meets trust, convenience, and global style.
+  </p>
+</section>
+
+<!--End About Section-->
+
+<!-- Start CART -->
+  <div class="cart-box" id="cartBox">
+    <div class="cart-header" id="cartHeader">🛒 Cart</div>
+
+    <ul id="cartItems"></ul>
+
+    <p><strong>Total:</strong> $<span id="totalPrice">0</span></p>
+
+    <button id="buyAll" class="buy-all">Buy All</button>
+  </div>
+<!-- End Cart -->
+<script>
+$(function () {
+  $("#cartBox").draggable({
+    containment: "window"
+  });
+});
+</script>
+
+
+
+<!-- drag -->
+<!--Start Brand Section-->
+<section>
+    <div class="he" data-aos="fade-up" id="Brand" style="font-family: 'Times New Roman', Times, serif;">Brands</div>
+<div class="container">
+
+<!--Zara-->
+<div class="main-card" onclick="toggleDrop('drop1')" data-aos="fade-left" id="Zara" data-name="Lakme" class="lakme">
+  <img src="Png/zara logo.png">
+  <h3>Zara</h3>
+  <p>ZARA: Trend-driven fashion, modern style.</p>
+  <p><b>10 products</b></p>
+  <button class="btn">View Collection</button>
+</div>
+
+<div class="dropdown" id="drop1" data-aos="fade-down">
+  <div class="child-grid">
+    <div class="child-card">
+        <img src="Images/Zara/ZaraBodylotion.jpg">
+        <p>Zara Body Lotion</p>
+        
+      <div class="price" data-tooltip="$17">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+        <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Zara/ZaraBasicTshirt.jpg">
+        <p>Zara Basic Tshirt</p>
+         <div class="price" data-tooltip="$25">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+        <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+  
+    <div class="child-card">
+        <img src="Images/Zara/ZaraCargoPants.jpg">
+        <p>Zara Cargo Pant</p>
+         <div class="price" data-tooltip="$35">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Zara/ZaraChelseaBoots.jpg">
+        <p>Zara Chelsea Boots</p>
+         <div class="price" data-tooltip="$61">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Zara/ZaraChunkySneakers.jpg">
+        <p>Zara Chunky Sneakers</p>
+         <div class="price" data-tooltip="$58">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Zara/ZaraDenimJeans.jpg">
+        <p>Zara Denim Jeans</p>
+         <div class="price" data-tooltip="$35">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Zara/ZaraGraphicShirt.jpg">
+        <p>Zara Graphic Shirt</p>
+         <div class="price" data-tooltip="$34">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Zara/ZaraHandCream.jpg">
+        <p>Zara Hand Cream</p>
+         <div class="price" data-tooltip="$12">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Zara/ZaraKnitSweater.jpg">
+        <p>Zara Knit Sweater</p>
+         <div class="price" data-tooltip="$56">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Zara/ZaraMiniCrossbag.jpg">
+        <p>Zara Mini Cross Bag</p>
+         <div class="price" data-tooltip="$33">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+
+   
+
+  </div>
+</div>
+
+<!--Rolex-->
+<div class="main-card" onclick="toggleDrop('drop2')" data-aos="fade-left" id="Rolex" data-name="Chrono24" class="chrono">
+  <img src="Png/rolex logo.png">
+  <h3>Rolex</h3>
+  <p>Rolex: Timeless luxury, precision, prestige.</p>
+  <p><b>10 products</b></p>
+  <button class="btn">View Collection</button>
+</div>
+
+<div class="dropdown" id="drop2" data-aos="fade-down">
+  <div class="child-grid">
+    <div class="child-card">
+        <img src="Images/Rolex/Rolexdatejust.jpg">
+        <p>Rolex Date Just</p>
+         <div class="price" data-tooltip="$4,500">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Rolex/Rolexdaydate.jpg">
+        <p>Rolex Day Date</p>
+        <div class="price" data-tooltip="$23,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Rolex/RolexDaytona.jpg">
+        <p>Rolex Day Tona</p>
+        <div class="price" data-tooltip="$41,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Rolex/RolexExplorer2.jpg">
+        <p>Rolex Explorer 2</p>
+        <div class="price" data-tooltip="$11,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Rolex/Rolexgmtmas2.jpg">
+        <p>Rolex GMT Master 2</p>
+         <div class="price" data-tooltip="$21,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Rolex/rolexseadewller.jpg">
+        <p>Rolex Sea Dewller</p>
+         <div class="price" data-tooltip="$14,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+
+    <div class="child-card">
+        <img src="Images/Rolex/RolexSkydewller.jpg">
+        <p>Rolex Sky dewller</p>
+         <div class="price" data-tooltip="$45,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Rolex/RolexSubmariner.jpg">
+        <p>Rolex Submariner</p>
+         <div class="price" data-tooltip="$8,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Rolex/rolexyachtmaster.jpg">
+        <p>Rolex Yacht Master</p>
+         <div class="price" data-tooltip="$32,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Rolex/Rolexmilgauss.jpg">
+        <p>Rolex  Milgauss</p>
+         <div class="price" data-tooltip="$11,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+  </div>
+</div>
+
+<!--Nike-->
+<div class="main-card" onclick="toggleDrop('drop3')" data-aos="fade-left" id="Nike" data-name="Nike" class="nike">
+  <img src="Png/Download_Download_Nike_Logo_Png_Images_-_Nike_Logo_Clipart___5346919__-_PinClipart-removebg-preview.png">
+  <h3>Nike</h3>
+  <p>NIKE: Innovation, performance, athletic excellence.</p>
+  <p><b>11 products</b></p>
+  <button class="btn">View Collection</button>
+</div>
+
+<div class="dropdown" id="drop3" data-aos="fade-down">
+  <div class="child-grid">
+
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Air Force 1 ' 07.jpg">
+        <p>Nike Air Force 1</p>
+         <div class="price" data-tooltip="$76">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Air Jordan 1 Low.jpg">
+        <p>Nike Air Jordan 1 Low</p>
+         <div class="price" data-tooltip="$324">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+    
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Air Jordan 1 Retro High.jpg">
+        <p>Nike Air Jordan 1 Retro High</p>
+         <div class="price" data-tooltip="$430">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+    
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Air Max 270.jpg">
+        <p>Nike Air Max 270</p>
+         <div class="price" data-tooltip="$111">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Air Max 90.jpg">
+        <p>Nike Air Max 90</p>
+         <div class="price" data-tooltip="$190">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Air Max 97 C.jpg">
+        <p>Nike Air Max 97</p>
+         <div class="price" data-tooltip="PRICE $145">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Court Vision.jpg">
+        <p>Nike Court Vision</p>
+        <div class="price" data-tooltip="PRICE $110">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Dunk High.jpg">
+        <p>Nike Dunk High</p>
+         <div class="price" data-tooltip="$143">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Dunk Low.jpg">
+        <p>Nike Dunk Low</p>
+         <div class="price" data-tooltip="$150">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Free Run.jpg">
+        <p>Nike Free Run</p>
+         <div class="price" data-tooltip="$120">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Nikeee/Nike Free TR.jpg">
+        <p>Nike Free TR</p>
+         <div class="price" data-tooltip="$100">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+  </div>
+
+
+</div>
+
+<!--LV-->
+<div class="main-card" onclick="toggleDrop('drop4')" data-aos="fade-right" id="LV" data-name="Tommy Hilfiger" class="Tommy">
+  <img src="Png/LV logo.png">
+  <h3>Louis Vuitton</h3>
+  <p>LV: Iconic luxury, timeless craftsmanship.</p>
+  <p><b>8 products</b></p>
+  <button class="btn">View Collection</button>
+</div>
+
+<div class="dropdown" id="drop4" data-aos="fade-down">
+  <div class="child-grid">
+
+    <div class="child-card">
+        <img src="Images/Louis V/LValmabb.jpg">
+        <p>LV Alam BB</p>
+         <div class="price" data-tooltip="$1,760">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Louis V/lvbackpackpalmspring.jpg">
+        <p>LV Backpack Palm Spring</p>
+         <div class="price" data-tooltip="$2,440">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Louis V/LVbelt.jpg">
+        <p>LV Belt</p>
+          <div class="price" data-tooltip="$400">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Louis V/LVCardHolder.jpg">
+        <p>LV Card Holder</p>
+         <div class="price" data-tooltip="$340">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Louis V/LVcoinpurse.jpg">
+        <p>LV Coin Purse</p>
+         <div class="price" data-tooltip="$489">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Louis V/LVloofers.jpg">
+        <p>LV Loofers</p>
+         <div class="price" data-tooltip="$789">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Louis V/LVneverrrfullMM.jpg">
+        <p>LV NeverFull MM</p>
+         <div class="price" data-tooltip="$2,030">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Louis V/lvpochettematis.jpg">
+        <p>LV Pochette Matis</p>
+         <div class="price" data-tooltip="$2,700">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+    
+   
+
+  </div>
+</div>
+
+<!-- Gucci -->
+<div class="main-card" onclick="toggleDrop('drop5')" data-aos="fade-right" id="Gucci" data-name="Gucci" class="gucci">
+  <img src="Png/Gucci_-_Logo-removebg-preview.png">
+  <h3>Gucci</h3>
+  <p>GUCCI: Bold luxury, iconic Italian style.</p>
+  <p><b>9 products</b></p>
+  <button class="btn">View Collection</button>
+</div>
+
+<div class="dropdown" id="drop5" data-aos="fade-down">
+  <div class="child-grid">
+
+    <div class="child-card">
+        <img src="Images/Gucciiiii/GucciAceSneakers.jpg">
+        <p>Gucci Ace Sneakers</p>
+         <div class="price" data-tooltip="$700">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Gucciiiii/GucciBackpack.jpg">
+        <p>Gucci Backpack</p>
+         <div class="price" data-tooltip="$1,600">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Gucciiiii/GucciBambooTopHandleBag.jpg">
+        <p>Gucci Bamboo Top Handle Bag</p>
+         <div class="price" data-tooltip="$3,500">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Gucciiiii/GucciDionsysbag.jpg">
+        <p>Gucci Dionsy Bag</p>
+         <div class="price" data-tooltip="$2,990">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Gucciiiii/GucciGGlogoBelt.jpg">
+        <p>Gucci Logo Belt</p>
+         <div class="price" data-tooltip="$460">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Gucciiiii/GucciGTimelessM.jpg">
+        <p>Gucci G Timeless Mens</p>
+         <div class="price" data-tooltip="$1,200">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Gucciiiii/GucciGTimeW.jpg">
+        <p>Gucci G Timeless Womans</p>
+         <div class="price" data-tooltip="$1,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Gucciiiii/GucciGTimeW.jpg">
+        <p>Gucci G Time</p>
+        <div class="price" data-tooltip="$1,000">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+
+    <div class="child-card">
+        <img src="Images/Gucciiiii/GucciHorseBiteLoafers.jpg">
+        <p>Gucci Horse Bite Loafers</p>
+        <div class="price" data-tooltip="$1,020">
+           <div class="price-wrapper">
+             <div class="text">Price</div>
+              <span class="icon">
+                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        class="bi bi-cart2"
+                        viewBox="0 0 16 16"
+                     >
+                      <path
+                        d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5zM3.14 5l1.25 5h8.22l1.25-5H3.14zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"
+                     ></path>
+                  </svg>
+              </span>
+           </div>
+        </div>
+         <button class="btn-17">
+             <span class="text-container">
+                 <span class="text add-to-cart">Add To Card</span>
+             </span>
+        </button>
+    </div>
+    </div>
+
+  </div>
+
+
+  
+</div>
+
+
+</div>
+
+</section>
+<!--End Brand Section-->
+
+
+<!--Start Mens Top Products-->
+<section class="Mtop" id="Mens-Top-Product" data-aos="fade-up" data-name="Mens Product" class="mens">
+    <h2 class="slid" style="font-family: 'Times New Roman', Times, serif;">Mens: Top Products</h2>
+    <div class="auto-slider">
+  <div class="track" id="track">
+
+    <div class="slide">
+      <img src="Images/Rolex/RolexDaytona.jpg">
+      <div class="overlay">
+        <h3>Rolex Day tona</h3>
+        <p>$41,000</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Nikeee/Nike Air Jordan 1 Low.jpg">
+      <div class="overlay">
+        <h3>Nike Jordan 1 Low</h3>
+        <p>$324</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Gucciiiii/GucciAceSneakers.jpg">
+      <div class="overlay">
+        <h3>Gucci Ace Sneakers</h3>
+        <p>$700</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Nikeee/Nike Free Run.jpg">
+      <div class="overlay">
+        <h3>Nike Free Run</h3>
+        <p>$120</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart" >Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Rolex/Rolexdatejust.jpg">
+      <div class="overlay">
+        <h3>Rolex Date Just</h3>
+        <p>$2,300</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Rolex/RolexSubmariner.jpg">
+      <div class="overlay">
+        <h3>Rolex Submariner</h3>
+        <p>$8,000</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Zara/ZaraBasicTshirt.jpg">
+      <div class="overlay">
+        <h3>Zara Basic Tshirt</h3>
+        <p>$25</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Nikeee/Nike Air Max 270.jpg">
+      <div class="overlay">
+        <h3>Nike Air Max 270</h3>
+        <p>$111</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Gucciiiii/GucciGGlogoBelt.jpg">
+      <div class="overlay">
+        <h3>Gucci logo Belt</h3>
+        <p>$460</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Gucciiiii/GucciSunSqure.jpg">
+      <div class="overlay">
+        <h3>Gucci Sunglasses Square</h3>
+        <p>$350</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</section>
+<!--End Mens Top Products-->
+
+<!--Start Woman Top Products-->
+<section class="Mtop" id="Woman-Top-Product" data-aos="fade-up" data-name="Womans Product" class="womans">
+    <h2 class="slid" style="font-family: 'Times New Roman', Times, serif;">Womans: Top Products</h2>
+     <div class="auto-slider">
+  <div class="track" id="track">
+
+    <div class="slide">
+      <img src="Images/Zara/ZaraBodylotion.jpg">
+      <div class="overlay">
+        <h3>Zara Body Lotion</h3>
+        <p>$17</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Gucciiiii/GucciBambooTopHandleBag.jpg">
+      <div class="overlay">
+        <h3>Gucci Bamboo Top Handle Bag</h3>
+        <p>$3,500</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Zara/ZaraHandCream.jpg">
+      <div class="overlay">
+        <h3>Zara Hand Cream</h3>
+        <p>$12</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Zara/ZaraRedVanilla.jpg">
+      <div class="overlay">
+        <h3>Zara Red Vanilla</h3>
+        <p>$29</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Gucciiiii/GucciGTimeW.jpg">
+      <div class="overlay">
+        <h3>Gucci G Time Womans</h3>
+        <p>$1,000</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Nikeee/Nike Vinflo 11.jpg">
+      <div class="overlay">
+        <h3>Nike Winflo</h3>
+        <p>$130</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Gucciiiii/GucciDionsysbag.jpg">
+      <div class="overlay">
+        <h3>Gucci Disony Bag</h3>
+        <p>$2,990</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Zara/ZaraMiniCrossbag.jpg">
+      <div class="overlay">
+        <h3>Zara Mini Cross Bag</h3>
+        <p>$33</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Gucciiiii/GucciInterlocking.jpg">
+      <div class="overlay">
+        <h3>Gucci Inter Locking</h3>
+        <p>$320</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Images/Nikeee/NikeGymBag.jpg">
+      <div class="overlay">
+        <h3>Nike Gym Bag</h3>
+        <p>$25</p>
+        <div class="slide-btns">
+          <button class="buy">Buy</button>
+          <button class="cart add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+<!--End Woman Top Products-->
+
+<!--Start Carsoul-->
+<section>
+  <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel" style="height: 100%;">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="Images/G_LE_upscale_ultra_size_of_changes_100_intensity_80_light_ai_100.jpg" class="d-block w-100" alt="..." >
+    </div>
+    <div class="carousel-item">
+      <img src="Images/NikePak_LE_upscale_ultra_size_of_changes_100_intensity_80_light_ai_100.jpg" class="d-block w-100" alt="..." style="height: 20%;">
+    </div>
+    <div class="carousel-item">
+      <img src="Images/Adidaspak_LE_upscale_ultra_size_of_changes_100_intensity_80_light_ai_100.jpg" class="d-block w-100" alt="...">
+    </div>
+  </div>
+</div>
+</section>
+<!--End Carsoul-->
+
+
+
+<!--Start Contact Section-->
+ <h1 class="CC" data-aos="fade-up" id="Contact" style="font-family: 'Times New Roman', Times, serif;">Contact And <br> Collaboration</h1>
+<section class="contact-section" >
+    <div class="contact-info" data-aos="fade-left">
+      <h2>Contact Us</h2>
+      <p>
+        Have a question about our collections or your order?  
+        We’d love to hear from you.
+      </p>
+
+      <div class="info-box" data-aos="fade-left">
+        <p><strong>Email:</strong> support@fashionista.com</p>
+        <p><strong>Phone:</strong> +92 300 1234567</p>
+        <p><strong>Address:</strong> Karachi, Pakistan</p>
+      </div>
+    </div>
+
+    <div class="contact-form" data-aos="fade-right">
+      <h3>Send us a message</h3>
+      <form onsubmit="data(event)">
+        <input type="text" placeholder="Your Name" required id="one">
+        <input type="email" placeholder="Your Email" required id="two">
+        <textarea placeholder="Your Message" required id="three"></textarea>
+        <button type="submit" value="login">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+<!--End Contact Section-->
+
+<!--Start Brand logos-->
+<section class="BL" data-aos="fade-up">
+    <div class="Log">
         <ul>
-            <a href="">Home</a>
-            <a href="">About</a>
-            <a href="">Contact</a>
-            <a href="">Shop</a>
+            <a href="#Zara"><img src="Png/zara logo.png" alt=""></a>
+            <a href="#Rolex"><img src="Png/rolex logo.png" alt=""></a>
+            <a href="#Nike"><img src="Png/Download_Download_Nike_Logo_Png_Images_-_Nike_Logo_Clipart___5346919__-_PinClipart-removebg-preview.png" alt=""></a>
+            <a href="#Gucci"><img src="Png/Gucci_-_Logo-removebg-preview.png" alt=""></a>
+            <a href="#LV"><img src="Png/LV logo.png" alt=""></a>
         </ul>
     </div>
+</section>
+<!--End Brand Logos-->
+
+<!--Start Icons Section-->
+<section>
+</section>
+<!--End Icons Section-->
+
+<!--Start Footer Section-->
+<footer class="foot">
+    <div class="min">
+      <div class="GO">
+        <div class="Fashion">
+            <h2 class="Fash">First_Fashion</h2>
+            
+        </div>
+        <div class="birds">
+            <h2 class="bird" style="font-family: 'Times New Roman', Times, serif;">Brands</h2>
+            <ul>
+                <li>
+                    <a href="#Zara">Zara</a>
+                </li>
+                <li>
+                    <a href="#Rolex">Rolex</a>
+                </li>
+                <li>
+                    <a href="#Nike">Nike</a>
+                </li>
+                <li>
+                    <a href="#LV">Louis Vuitton</a>
+                </li>
+                <li>
+                    <a href="#Gucci">Gucci</a>
+                </li>
+                
+            </ul>
+        </div>
+        <div class="Tact">
+            <h2 class="c" style="font-family: 'Times New Roman', Times, serif;">Contact</h2>
+            <ul>
+                <li>
+                    <a href="#">021-36930102-03</a>
+                </li>
+                <li>
+                    <a href="#">info-nk@aptechnorth.edu.pk</a>
+                </li>
+                <li>
+                    <a href="#">Terms &amp; Conditions</a>
+                </li>
+            </ul>
+        </div>
+        <div class="Do">
+            <h2 class="Down" style="font-family: 'Times New Roman', Times, serif;">Links</h2>
+            <ul>
+                <li>
+                    <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f fa-xl" style="color: #ffffff;"></i></a>
+                </li><br>
+                <li>
+                    <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram fa-xl" style="color: #ffffff;"></i></a>
+                </li><br>
+                <li>
+                    <a href="https://pk.linkedin.com/"><i class="fa-brands fa-linkedin-in fa-xl" style="color: #ffffff;"></i></a>
+                </li><br>
+                <li>
+                    <a href="https://mail.google.com/mail/u/0/"><i class="fa-regular fa-envelope fa-xl" style="color: #ffffff;"></i></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="two">
+        <span>© 2026 <a href="https://flowbite.com/">First_Fashion</a>. All Rights Reserved.
+        </span>
+      
+        </div>
+      </div>
+</footer>
+<script src="index.js"></script>
+
 </body>
 </html>
